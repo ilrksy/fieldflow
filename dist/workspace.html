@@ -8,10 +8,27 @@
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/report.css">
   <script src="/workspace.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%2317231e%22%2F%3E%3Cpath%20d%3D%22M16%2050V14h34L38%2026H16M16%2038h15l8-8%22%20fill%3D%22none%22%20stroke%3D%22%23d8f36a%22%20stroke-width%3D%224.3%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+  <meta name="theme-color" content="#17231e">
+  <meta name="description" content="Turn a subcontractor’s daily notes into a site report. Record completed work, flag changes to the agreed scope and export a draft for review.">
+  <style>
+    /* Keyboard, touch and reading contrast */
+    :focus-visible {outline:3px solid #d8f36a;outline-offset:3px;box-shadow:0 0 0 4px #17231e}
+    ::selection {background:#17231e;color:#d8f36a}
+    :where(button:not(:disabled),select,summary) {cursor:pointer}
+    :where(a,button,input,textarea,select) {scroll-margin-block:5rem}
+    @media (max-width:640px) {input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea,select {font-size: max(16px,1em)}}
+    @media (prefers-reduced-motion:reduce) {
+      html {scroll-behavior:auto!important}
+      :where(button,a,input,nav,details), :where(button,a,nav) * {transition-duration:0s!important}
+      .animate-pulse,.animate-bounce,.animate-fade-rise,.animate-fade-rise-delay,.animate-fade-rise-delay-2 {animation:none!important}
+    }
+    .hero h1{text-wrap:balance}.hero-lede{max-width:50ch}.nav-cta{display:inline-flex;align-items:center;min-height:44px} #demo{scroll-margin-top:24px} textarea{line-height:1.55} @media(max-width:500px){.nav{gap:8px}.nav-cta{font-size:14px}.hero-actions .button{width:100%;justify-content:center}}
+  </style>
 </head>
 <body class="workspace">
   <header class="nav shell">
-    <a class="brand" href="/"><span class="brand-mark">F</span> FieldFlow</a>
+    <a class="brand" href="/"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%2317231e%22%2F%3E%3Cpath%20d%3D%22M16%2050V14h34L38%2026H16M16%2038h15l8-8%22%20fill%3D%22none%22%20stroke%3D%22%23d8f36a%22%20stroke-width%3D%224.3%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E" alt="" width="34" height="34"> FieldFlow</a>
     <button class="nav-cta" id="logout" type="button" hidden>Sign out</button>
   </header>
   <main class="shell workspace-main">
