@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Workspace | FieldFlow</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/report.css">
+  <script src="/workspace.js" defer></script>
+</head>
+<body class="workspace">
+  <header class="nav shell">
+    <a class="brand" href="/"><span class="brand-mark">F</span> FieldFlow</a>
+    <button class="nav-cta" id="logout" type="button" hidden>Sign out</button>
+  </header>
+  <main class="shell workspace-main">
+    <section id="sign-in" class="workspace-card">
+      <h1>Open your workspace</h1>
+      <p>Enter the access key issued by your workspace administrator.</p>
+      <form id="login" class="workspace-form">
+        <label for="key">Workspace key</label>
+        <input id="key" name="key" type="password" autocomplete="off" required minlength="64" maxlength="64">
+        <button class="button primary">Open workspace</button>
+      </form>
+    </section>
+    <p id="feedback" role="status"></p>
+    <div id="dashboard" hidden>
+      <h1 id="workspace-name"></h1>
+      <p id="counts"></p>
+      <div class="workspace-grid">
+        <section class="workspace-card">
+          <h2>Projects</h2>
+          <form id="create-project" class="workspace-form">
+            <label for="project-name">Project name</label>
+            <input id="project-name" name="name" maxlength="120" required>
+            <button class="button primary">Add project</button>
+          </form>
+          <ul id="project-list"></ul>
+        </section>
+        <section class="workspace-card">
+          <h2>New site report</h2>
+          <form id="create-report" class="workspace-form">
+            <label for="report-project">Project</label>
+            <select id="report-project" name="project_id" required></select>
+            <label for="report-work">Work completed</label>
+            <textarea id="report-work" name="work" rows="3" maxlength="4000" required></textarea>
+            <label for="report-variations">Potential variations</label>
+            <textarea id="report-variations" name="variations" rows="3" maxlength="2000"></textarea>
+            <button class="button primary">Save draft</button>
+          </form>
+        </section>
+      </div>
+      <section class="workspace-card workspace-history">
+        <h2>Report history</h2>
+        <p>Mark drafts as reviewed, then record when you have submitted them to your client.</p>
+        <div id="report-list"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

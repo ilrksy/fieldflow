@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FieldFlow prepares daily site report drafts and records variations for construction subcontractors.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://fieldflow.ilrksy.com/">
+  <meta property="og:url" content="https://fieldflow.ilrksy.com/">
+  <meta property="og:title" content="FieldFlow | Daily site reporting">
+  <meta property="og:description" content="Turn site notes into a report that your team can review and share.">
+  <title>FieldFlow | Daily site reporting for subcontractors</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="report.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="nav shell">
+    <a class="brand" href="#top"><span class="brand-mark">F</span> FieldFlow</a>
+    <a class="nav-cta" href="/workspace">Open workspace</a>
+  </header>
+  <main id="top">
+    <section class="hero shell">
+      <div>
+        <p class="eyebrow">CONSTRUCTION REPORTING PROTOTYPE</p>
+        <h1>Put today’s site work <em>on the record.</em></h1>
+        <p class="hero-lede">Turn site notes into a daily report. Keep potential variations visible for the team preparing the next progress claim.</p>
+        <div class="hero-actions"><a class="button primary" href="#demo">Draft a site report</a></div>
+      </div>
+      <aside class="hero-visual" aria-label="Example report">
+        <div class="glow"></div>
+        <div class="report-card">
+          <span class="tag green">EXAMPLE · DRAFT</span>
+          <div class="report-title"><div class="doc-icon" aria-hidden="true">▤</div><div><h2>Daily site report</h2><p>Westbridge Offices</p></div></div>
+          <h3>Work completed</h3>
+          <p>Installed cable tray across Level 3.</p>
+          <div class="ai-note"><p><strong>Variation for review</strong><br>Additional 18 metres of tray around the revised duct route. Approval pending.</p></div>
+        </div>
+      </aside>
+    </section>
+    <section id="demo" class="demo-section">
+      <div class="shell">
+        <div class="demo-head"><h2>Draft your report</h2></div>
+        <p>Start with the example or enter fictional site notes for the demo.</p>
+        <div class="demo-panel">
+          <form class="input-side report-form" id="report-form">
+            <label for="project">Project</label>
+            <input id="project" name="project" required maxlength="120" value="Westbridge Offices">
+            <label for="work">Work completed</label>
+            <textarea id="work" name="work" rows="3" required maxlength="4000">Installed cable tray across Level 3.</textarea>
+            <label for="variations">Potential variations</label>
+            <textarea id="variations" name="variations" rows="3" maxlength="2000">Additional 18 metres around the revised duct route. Approval pending.</textarea>
+            <button class="button primary" type="submit">Prepare draft</button>
+          </form>
+          <div class="output-side">
+            <p id="status" role="status">Your report draft will appear here.</p>
+            <pre id="report" hidden></pre>
+            <button class="button primary" id="download" type="button" hidden>Download report</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer shell"><span>FieldFlow · A portfolio project by ilrksy</span></footer>
+</body>
+</html>
