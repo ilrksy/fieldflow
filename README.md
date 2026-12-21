@@ -17,6 +17,23 @@ Turn a subcontractor’s daily notes into a site report. Record completed work, 
 
 </div>
 
+<!-- tour -->
+## Preview
+
+[![FieldFlow](./tour.png)](./sample.mp4)
+
+[Watch the sample video](./sample.mp4) · [Open the full preview](./tour.png)
+
+Local preview with external requests blocked. Remote media and account data may be absent.
+
+### How to use this project
+
+1. Start the Rust server and open the report form in the browser.
+2. Enter a sample job, completed work and a change in scope.
+3. Generate a draft and check the variation notes before exporting a copy.
+
+<!-- /tour -->
+
 ---
 
 [Report form](dist/index.html) · [Workspace](dist/workspace.html)
