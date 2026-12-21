@@ -1,0 +1,12 @@
+[package]
+name = "fieldflow"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+axum = "0.7.9"
+serde = { version = "1", features = ["derive"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+sha2 = "0.10"
+getrandom = "0.2"

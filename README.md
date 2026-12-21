@@ -1,0 +1,45 @@
+# FieldFlow
+
+Turn a subcontractor’s daily notes into a site report. Record completed work, flag changes to the agreed scope and export a draft for review.
+
+**Rust · Axum · SQLite** · [Report form](dist/index.html) · [Workspace](dist/workspace.html)
+
+## Try it locally
+
+With a current stable Rust toolchain, run this from the project root.
+
+```sh
+cargo run --locked
+```
+
+Open [the report form](http://127.0.0.1:18766/) and enter a project and the work completed. Leave variations blank to record “None recorded.” The public form processes the report in memory.
+
+## Save reports with a team
+
+Create an invite-only workspace in a second terminal using the same database path.
+
+```sh
+cargo run --locked -- create-workspace "Example company"
+```
+
+Keep the printed key private. Open [the workspace](http://127.0.0.1:18766/workspace) to save projects and move reports through draft, review and submission. Each workspace shares one key. Marking a report submitted records its status locally without sending it to a client.
+
+## Configuration
+
+| Setting | Default | Purpose |
+| --- | --- | --- |
+| `FIELD_FLOW_ADDRESS` | `127.0.0.1:18766` | HTTP bind address |
+| `FIELD_FLOW_DB` | `data/fieldflow.sqlite3` | Private SQLite file for workspace history |
+
+For a hosted instance, use HTTPS and an absolute database path outside the public files. Apply a restrictive file creation mask such as `umask 077` and back up the database separately. The binary embeds the contents of `dist/`. Rebuild after changing those files.
+
+## Check the service
+
+```sh
+curl -fsS http://127.0.0.1:18766/healthz
+curl -fsS http://127.0.0.1:18766/api/report \\
+  -H 'Content-Type: application/json' \\
+  -d '{"project":"Block A","work":"Installed 12 frames","variations":"Review extra doorway"}'
+```
+
+Confirm scope, approval and supporting evidence before including any variation in a claim.
