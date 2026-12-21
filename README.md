@@ -1,8 +1,25 @@
+<div align="center">
+<a name="readme-top"></a>
+
+![FieldFlow](./cover.png)
+
+<img src="./logo.svg" width="60" height="60" alt="">
+
 # FieldFlow
 
 Turn a subcontractor’s daily notes into a site report. Record completed work, flag changes to the agreed scope and export a draft for review.
 
-**Rust · Axum · SQLite** · [Report form](dist/index.html) · [Workspace](dist/workspace.html)
+[Try it locally](#try-it-locally)  ·  [Team workspace](#save-reports-with-a-team)  ·  [Health check](#check-the-service)
+
+[Visit website](https://fieldflow.ilrksy.com/) · [Portfolio](https://ilrksy.com/)
+
+<kbd>Rust</kbd> <kbd>Axum</kbd> <kbd>SQLite</kbd>
+
+</div>
+
+---
+
+[Report form](dist/index.html) · [Workspace](dist/workspace.html)
 
 ## Try it locally
 
@@ -37,9 +54,11 @@ For a hosted instance, use HTTPS and an absolute database path outside the publi
 
 ```sh
 curl -fsS http://127.0.0.1:18766/healthz
-curl -fsS http://127.0.0.1:18766/api/report \\
-  -H 'Content-Type: application/json' \\
+curl -fsS http://127.0.0.1:18766/api/report \
+  -H 'Content-Type: application/json' \
   -d '{"project":"Block A","work":"Installed 12 frames","variations":"Review extra doorway"}'
 ```
 
 Confirm scope, approval and supporting evidence before including any variation in a claim.
+
+<p align="right"><a href="#readme-top">↑ Back to top</a></p>
